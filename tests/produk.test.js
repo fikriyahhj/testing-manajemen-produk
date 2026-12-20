@@ -13,6 +13,8 @@ const {
 } = require('../src/produk');
 
 describe('Pengujian Sistem Manajemen Produk', () => {
+
+  //Arrange
   const dataProduk = [
     { id: 1, nama: 'Laptop', harga: 5000000, stok: 5 },
     { id: 2, nama: 'Mouse', harga: 150000, stok: 0 }
@@ -43,6 +45,8 @@ describe('Pengujian Sistem Manajemen Produk', () => {
   });
 
   test('7. Produk berhasil ditambahkan', () => {
+
+    //Act
     const hasil = tambahProduk([], {
       id: 3,
       nama: 'Keyboard',
@@ -50,6 +54,7 @@ describe('Pengujian Sistem Manajemen Produk', () => {
       stok: 10
     });
 
+    //Assert
     expect(hasil).toHaveLength(1);
     expect(hasil[0].nama).toBe('Keyboard');
   });
