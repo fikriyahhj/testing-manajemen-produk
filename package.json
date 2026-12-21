@@ -4,11 +4,19 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
+  "lint-staged": {
+    "*.js": [
+      "prettier --write"
+    ]
+  },
   "scripts": {
-    "test": "jest --coverage"
+    "test": "jest --coverage",
+    "prepare": "husky"
   },
   "jest": {
-    "collectCoverageFrom": ["src/**/*.js"],
+    "collectCoverageFrom": [
+      "src/**/*.js"
+    ],
     "coverageThreshold": {
       "global": {
         "branches": 70,
@@ -22,6 +30,8 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "jest": "^30.5.2"
+    "husky": "^9.1.7",
+    "jest": "^30.5.2",
+    "lint-staged": "^17.7.1"
   }
 }
